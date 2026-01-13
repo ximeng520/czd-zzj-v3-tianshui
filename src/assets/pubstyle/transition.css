@@ -1,0 +1,100 @@
+/** 元素动画效果 针对按钮类元素 */
+@keyframes lgtosm_btn{
+  0% {
+    transform: scale(1.02); /* 开始时放大两倍 */
+  }
+
+  25% {
+    transform: scale(1.01); /* 结束时恢复原大小 */
+  }
+
+  50% {
+    transform: scale(0.99); /* 结束时恢复原大小 */
+  }
+
+  100% {
+    transform: scale(1); /* 开始时放大两倍 */
+  }
+}
+@keyframes smtolg_btn{
+  0% {
+    transform: scale(0.25); /* 开始时放大两倍 */
+  }
+
+  25% {
+    transform: scale(0.5); /* 结束时恢复原大小 */
+  }
+
+  50% {
+    transform: scale(0.75); /* 结束时恢复原大小 */
+  }
+
+  100% {
+    transform: scale(1); /* 开始时放大两倍 */
+  }
+}
+.hos-button-smtolg{
+  animation: smtolg_btn 0.5s ease-out forwards;
+}
+.hos-button-lgtosm{
+  animation: lgtosm_btn 0.5s ease-out forwards;
+}
+
+/* 进入：从小变大 */
+.hos-button-enter-active {
+  animation: smtolg_btn 0.5s ease-out forwards;
+}
+
+/* 离开：从正常变小消失（你还没定义这个动画） */
+.hos-button-leave-active {
+  animation: lgtosm_btn-reverse 0.5s ease-in forwards;
+}
+
+/* 抖动 */
+@keyframes shake-btn {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-2px); }
+  50%      { transform: translateX(2px); }
+  75%      { transform: translateX(-2px); }
+}
+
+
+
+/* 通用呼吸灯动画定义 */
+@keyframes breath {
+  0% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+}
+
+/* 呼吸灯动画通用类 */
+.breath-animation {
+  animation: breath 2s ease-in-out infinite;
+  /* 可选：开启硬件加速 */
+  transform-origin: center;
+  will-change: opacity, transform;
+}
+
+
+/* 省略号动画 */
+@keyframes base-ellipsis {
+  0% { content: ''; }
+  25% { content: '.'; }
+  50% { content: '..'; }
+  75% { content: '...'; }
+  100% { content: ''; }
+}
+
+#base-hos .animate-ellipsis::after {
+  content: '';
+  animation: base-ellipsis 1.2s steps(1, end) infinite;
+}
